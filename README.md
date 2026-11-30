@@ -1,46 +1,40 @@
-# .opencode
+# Agent setup
 
-My complete OpenCode agent setup: config, plugins, global skills, and custom
-commands, with `setup.sh` to deploy everything on macOS or Linux.
+Personal OpenCode and Pi setup with shared skills, plus selected Claude Code and Codex instructions. Clone this repository into OpenCode's config directory so OpenCode can load its agents and commands directly from the checkout.
 
-## Layout
-
-| Path | What it is | Deployed to |
-| --- | --- | --- |
-| `opencode.json` | OpenCode config: npm plugins | `~/.config/opencode/` |
-| `cli.json` | CLI preferences (animations, thinking ticks) | `~/.config/opencode/` |
-| `opencode-mem.jsonc` | `opencode-mem` memory config (API keys stay as `env://`) | `~/.config/opencode/` |
-| `plugins/` | OpenCode plugin files | `~/.config/opencode/plugins/` |
-| `skills/` | Global skills (source of truth) | `~/.agents/skills/` |
-| `agents-commands/` | Custom agent commands | `~/.agents/commands/` |
-| `setup.sh` | Deploys everything above | — |
-
-`service.json` (per-user service state) and `plugins/tokeneconomizer.ts` (a
-symlink created by setup) are gitignored.
-
-## Setup (new machine)
+## Restore
 
 ```sh
 git clone https://github.com/iamharshil/.opencode.git ~/.config/opencode
 sh ~/.config/opencode/setup.sh
 ```
 
-Then start `opencode`. Optional: `te --host opencode status` from any repo
-shows the TokenEconomizer state (cloned and wired by setup.sh).
-
-Updating later:
+To update an existing install:
 
 ```sh
-git -C ~/.config/opencode pull && sh ~/.config/opencode/setup.sh
+git -C ~/.config/opencode pull
+sh ~/.config/opencode/setup.sh
 ```
 
-## Notes
+`setup.sh` copies skills and shared rules into the global directories for OpenCode, Pi, Claude Code, and Codex; installs Pi settings/extensions and Claude Code settings; and links the TokenEconomizer OpenCode plugin. The OpenCode agent and commands are loaded from the checkout itself.
 
-- Skills are plain directories with a `SKILL.md`; add one with
-  `npx skills add <repo> --agent opencode --global --copy --yes`, move it into
-  `skills/` here, and commit.
-- `~/.config/opencode` being the working clone is intentional: `git pull`
-  updates the live config directly, and the skills live files are the same
-  directory as the repo checkout.
-- Never commit: `auth.json`, `service.json`, real API keys, or dotfiles copy
-  states. Secrets stay in the environment (`env://KEY_NAME` references).
+## Repository contents
+
+- `skills/`: shared skills and their references/assets; this is the source of truth.
+- `global/coding-agents.md`: shared rules installed as each agent's global instruction file.
+- `agents/`, `commands/`, `agents-commands/`: OpenCode agent and command definitions.
+- `opencode.json`, `cli.json`: OpenCode settings.
+- `pi/`: Pi preferences and custom extensions.
+- `claude/settings.json`: Claude Code hooks and enabled marketplace/plugin configuration.
+- `setup.sh`: installer for a new or existing machine.
+
+## Important limits
+
+- The installer **replaces matching settings and instruction files**. Back up local edits before running it on an existing machine. It does not remove stale destination skills or files.
+- Authentication, API keys, OAuth sessions, histories, caches, and machine-specific state are not backed up. Sign in again and configure required environment variables after restoring.
+- MCP definitions with machine-local executable paths are not installed. Reconfigure those servers on each machine; never copy auth files into this repository.
+- Pi settings omit the device ID and local TokenEconomizer package entry. The installer links TokenEconomizer for OpenCode; configure its Pi package separately if you use it there.
+- Codex's machine-specific `config.toml` and Claude plugin downloads are not restored. The Claude settings record enabled plugins/marketplaces; install and authenticate those plugins separately.
+- Skills are copied, not linked. Edit `skills/` here, then rerun the installer to deploy changes.
+
+Never commit credentials, auth files, session data, or machine-specific state.

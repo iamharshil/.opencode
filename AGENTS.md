@@ -1,0 +1,1 @@
+/Users/harsh/.agents/rules/coding-agents.md

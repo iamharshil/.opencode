@@ -3,7 +3,6 @@
   "default_agent": "poteto-agent",
   "plugins": [
     "@dietrichgebert/ponytail",
-    "opencode-mem",
     "opencode-supermemory"
   ],
   "experimental": {

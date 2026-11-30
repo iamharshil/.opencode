@@ -1,0 +1,13 @@
+{
+  "defaultProvider": "openai",
+  "defaultModel": "gpt-6.1-sol",
+  "packages": [
+    "git:github.com/DietrichGebert/ponytail",
+    {
+      "source": "npm:@adeildo/pi-look",
+      "extensions": []
+    },
+    "git:github.com/hasit/pi-community-themes"
+  ],
+  "theme": "catppuccin-mocha"
+}

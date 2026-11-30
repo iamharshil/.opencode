@@ -1,0 +1,21 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "default_agent": "poteto-agent",
+  "plugins": [
+    "@dietrichgebert/ponytail",
+    "opencode-mem",
+    "opencode-supermemory"
+  ],
+  "experimental": {
+    "todo": true
+  },
+  "mcp": {
+    "claude-mem": {
+      "type": "local",
+      "command": [
+        "/opt/homebrew/Cellar/node/26.13.0_2/bin/node",
+        "/Users/harsh/.claude/plugins/marketplaces/thedotmack/plugin/scripts/mcp-server.cjs"
+      ]
+    }
+  }
+}
